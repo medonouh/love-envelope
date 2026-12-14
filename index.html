@@ -1,0 +1,1113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ظرف الحب السري الفاخر</title>
+<meta name="claude:search" content="An animated velvet envelope that opens with a typed password to reveal a love letter, two circular photo frames and a message that types itself out. Arabic, right to left, deep red and gold styling with floating hearts. Also called a digital love letter or secret envelope.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --velvet-dark: #45030b;
+            --velvet-mid: #7a0616;
+            --velvet-bright: #a60d23;
+            --gold-rich: #d4af37;
+            --gold-shine: #f7e6a3;
+            --gold-deep: #9e7818;
+            --cream-paper: #fffdf7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at 50% 35%, #30040a 0%, #140104 75%, #090002 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            color: #2c1518;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية القلوب والجزيئات الذهبية المتطايرة */
+        .ambient-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUpward linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUpward {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.75);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-112vh) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* مسرح الظرف ثلاثي الأبعاد */
+        .envelope-stage {
+            perspective: 1600px;
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            height: 365px;
+            margin: 0 auto;
+            border-radius: 18px;
+            background: linear-gradient(155deg, var(--velvet-bright) 0%, var(--velvet-mid) 50%, var(--velvet-dark) 100%);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.85),
+                0 0 45px rgba(212, 175, 55, 0.22),
+                inset 0 0 0 2px rgba(212, 175, 55, 0.5);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (max-width: 640px) {
+            .envelope-body {
+                height: 340px;
+            }
+        }
+
+        /* نسيج المخمل الفاخر */
+        .velvet-grain {
+            background-image:
+                radial-gradient(rgba(255, 235, 180, 0.06) 1px, transparent 0),
+                radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 0);
+            background-size: 18px 18px;
+            background-position: 0 0, 9px 9px;
+        }
+
+        /* بطاقة داخلية تطل قليلاً عند فتح الغطاء */
+        .inner-preview-sheet {
+            position: absolute;
+            left: 7%;
+            right: 7%;
+            bottom: 12%;
+            height: 76%;
+            background: linear-gradient(180deg, #fffdf7 0%, #f7efe0 100%);
+            border-radius: 12px;
+            border: 1.5px solid rgba(212, 175, 55, 0.75);
+            box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+            transform: translateY(0);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 18px;
+        }
+
+        .envelope-body.is-open .inner-preview-sheet {
+            transform: translateY(-78px);
+        }
+
+        /* طيات الظرف الجانبية */
+        .envelope-side-folds {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .envelope-side-folds::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(155, 13, 33, 0.96) 50%, transparent 50.4%);
+            filter: drop-shadow(3px 0 8px rgba(0, 0, 0, 0.45));
+        }
+
+        .envelope-side-folds::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, rgba(132, 9, 26, 0.98) 50%, transparent 50.4%);
+            filter: drop-shadow(-3px 0 8px rgba(0, 0, 0, 0.45));
+        }
+
+        /* الطية السفلية للظرف */
+        .envelope-bottom-fold {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 62%;
+            background: linear-gradient(to top, #4d030c 0%, #87091b 100%);
+            clip-path: polygon(0 100%, 50% 14%, 100% 100%);
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            z-index: 4;
+            box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        /* خط ذهبي رفيع على الطية السفلية */
+        .envelope-bottom-fold::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, transparent 88%, rgba(212, 175, 55, 0.65) 100%);
+            clip-path: polygon(0 100%, 50% 14%, 100% 100%, 98% 100%, 50% 17%, 2% 100%);
+        }
+
+        /* غطاء الظرف العلوي المتحرك في الفضاء ثلاثي الأبعاد */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 58%;
+            background: linear-gradient(180deg, #b31229 0%, #6e0513 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.25s linear 0.35s;
+            z-index: 5;
+            filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+        }
+
+        /* إطار ذهبي لحافة الغطاء العلوي */
+        .envelope-top-flap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(247, 230, 163, 0.45) 0%, rgba(212, 175, 55, 0.9) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%, 50% 96.5%, 97% 0, 3% 0, 50% 96.5%, 50% 100%);
+        }
+
+        .envelope-body.is-open .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* حاوية الختم الشمعي وصندوق القفل */
+        .seal-lock-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 90%;
+            max-width: 335px;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .envelope-body.is-open .seal-lock-overlay {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.75);
+            pointer-events: none;
+        }
+
+        /* الختم الشمعي الواقعي باللون الذهبي والياقوتي */
+        .realistic-wax-seal {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto -24px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #fff1b8 0%, #e0b844 42%, #a67c14 82%, #755306 100%);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.65),
+                inset 0 3px 5px rgba(255, 255, 255, 0.75),
+                inset 0 -4px 8px rgba(82, 55, 2, 0.85),
+                0 0 0 4px rgba(138, 12, 30, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 12;
+        }
+
+        .realistic-wax-seal::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(117, 83, 6, 0.65);
+        }
+
+        /* حركة اهتزاز عند إدخال كلمة مرور خاطئة */
+        @keyframes lockShake {
+            0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+            18%, 54%, 82% { transform: translate(-50%, -50%) translateX(-9px); }
+            36%, 70% { transform: translate(-50%, -50%) translateX(9px); }
+        }
+
+        .shake-error {
+            animation: lockShake 0.48s ease-in-out;
+        }
+
+        /* بطاقة الرسالة الفاخرة بعد الفتح */
+        .luxury-letter-card {
+            background-color: var(--cream-paper);
+            background-image:
+                radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px, 100% 34px;
+            box-shadow:
+                0 28px 75px rgba(0, 0, 0, 0.8),
+                0 0 0 2px rgba(212, 175, 55, 0.65),
+                inset 0 0 50px rgba(212, 175, 55, 0.14);
+            animation: expandLetterCard 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes expandLetterCard {
+            0% {
+                opacity: 0;
+                transform: translateY(75px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* إطارات الصور الدائرية/الناعمة الفاخرة */
+        .royal-photo-frame {
+            position: relative;
+            border-radius: 9999px;
+            padding: 5px;
+            background: linear-gradient(135deg, #f7e6a3 0%, #d4af37 45%, #8f680f 100%);
+            box-shadow:
+                0 12px 28px rgba(105, 6, 19, 0.25),
+                0 0 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .royal-photo-frame:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 16px 35px rgba(105, 6, 19, 0.35),
+                0 0 28px rgba(212, 175, 55, 0.6);
+        }
+
+        /* نبض القلب الياقوتي والذهبي المتوهج */
+        @keyframes rubyHeartbeat {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(220, 38, 38, 0.55), 0 0 30px rgba(212, 175, 55, 0.35);
+            }
+            16% {
+                transform: scale(1.24);
+                box-shadow: 0 0 24px rgba(220, 38, 38, 0.85), 0 0 42px rgba(212, 175, 55, 0.65);
+            }
+            32% {
+                transform: scale(1.05);
+            }
+            48% {
+                transform: scale(1.18);
+                box-shadow: 0 0 20px rgba(220, 38, 38, 0.75), 0 0 36px rgba(212, 175, 55, 0.55);
+            }
+            65% {
+                transform: scale(1);
+            }
+        }
+
+        .beating-heart-emblem {
+            animation: rubyHeartbeat 1.55s infinite ease-in-out;
+        }
+
+        /* مؤشر الآلة الكاتبة الذهبي الوامض */
+        .gold-typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.15em;
+            background: linear-gradient(to bottom, #d4af37, #9b0b1e);
+            vertical-align: middle;
+            margin-right: 4px;
+            border-radius: 2px;
+            animation: cursorBlink 0.75s infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* شريط تمرير مخصص أنيق */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(155, 11, 30, 0.45);
+            border-radius: 8px;
+        }
+    </style>
+<div class="flex flex-col items-center justify-center p-4 sm:p-6 relative selection:bg-red-900 selection:text-amber-100" style="min-height:100vh">
+
+
+    <!-- خلفية القلوب والجزيئات الذهبية -->
+    <div id="ambientParticles" class="ambient-particles"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="w-full max-w-2xl z-10 my-auto">
+
+        <!-- ========================================================= -->
+        <!-- 1. شاشة الظرف المخملي الأحمر وقفل كلمة المرور (27/1/2021) -->
+        <!-- ========================================================= -->
+        <section id="envelopeStage" class="envelope-stage py-6 sm:py-10">
+            <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-200 text-xs sm:text-sm font-semibold mb-2">
+                    <span>✨</span>
+                    <span>رسالة سرية خاصة جداً</span>
+                    <span>✨</span>
+                </span>
+                <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-amber-100 drop-shadow-md">
+                    ظرف من القلب إليكِ
+                </h1>
+            </div>
+
+            <!-- جسم الظرف ثلاثي الأبعاد -->
+            <div id="envelopeBody" class="envelope-body velvet-grain">
+                <!-- الورقة الداخلية التي ترتفع لحظة الفتح -->
+                <div class="inner-preview-sheet">
+                    <span class="text-red-900 font-amiri font-bold text-lg">إلى أغلى إنسانة في حياتي ❤️</span>
+                    <div class="w-24 h-0.5 bg-amber-400/60 mt-1"></div>
+                </div>
+
+                <!-- الغطاء العلوي المتحرك -->
+                <div class="envelope-top-flap"></div>
+
+                <!-- الطيات الجانبية -->
+                <div class="envelope-side-folds"></div>
+
+                <!-- الطية السفلية -->
+                <div class="envelope-bottom-fold flex items-end justify-center pb-4">
+                    <span class="text-amber-200/65 text-xs font-amiri tracking-wider">مغلق بختم الحب • لا يُفتح إلا بكلمة السر</span>
+                </div>
+
+                <!-- الختم الشمعي وصندوق إدخال كلمة السر -->
+                <div id="sealLockOverlay" class="seal-lock-overlay">
+                    <!-- الختم الشمعي -->
+                    <div class="realistic-wax-seal">
+                        <svg class="w-9 h-9 text-red-950 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+
+                    <!-- بطاقة القفل الزجاجية -->
+                    <div class="bg-red-950/95 backdrop-blur-md border-2 border-amber-400/75 rounded-2xl pt-8 pb-5 px-5 shadow-2xl text-center">
+                        <h2 class="text-amber-100 font-bold text-base sm:text-lg mb-1">
+                            أدخلي كلمة السر لفتح الظرف
+                        </h2>
+                        <p class="text-amber-300/80 text-xs mb-3.5">
+                            تاريخ بدايتنا المميز (يوم/شهر/سنة)
+                        </p>
+
+                        <form id="unlockForm" onsubmit="attemptUnlock(event)" class="space-y-3">
+                            <div>
+                                <input
+                                    type="text"
+                                    id="passwordInput"
+                                    dir="ltr"
+                                    inputmode="text"
+                                    placeholder="DD/M/YYYY"
+                                    autocomplete="off"
+                                    class="w-full text-center text-lg sm:text-xl font-bold tracking-widest py-2.5 px-4 rounded-xl bg-red-900/65 border border-amber-400/55 text-amber-100 placeholder-amber-200/35 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition"
+                                >
+                            </div>
+
+                            <!-- رسالة الخطأ عند إدخال كلمة مرور غير صحيحة -->
+                            <p id="lockErrorMsg" class="text-rose-300 text-xs font-bold hidden">
+                                كلمة السر غير صحيحة.. تذكري تاريخنا المميز وحاولي مرة أخرى ❤️
+                            </p>
+
+                            <button
+                                type="submit"
+                                class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-red-950 font-extrabold text-sm sm:text-base shadow-lg shadow-amber-500/25 transform active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <span>فتح الظرف</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. بطاقة الرسالة والصور بعد فتح الظرف                     -->
+        <!-- ========================================================= -->
+        <section id="letterStage" class="hidden w-full">
+
+            <!-- شريط التحكم العلوي (قفل الظرف / إعادة الكتابة / تعديل ومشاركة) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-red-950/85 backdrop-blur-md border border-amber-400/35 p-2.5 rounded-2xl shadow-xl">
+                <button
+                    type="button"
+                    onclick="lockEnvelope()"
+                    class="px-3.5 py-2 rounded-xl bg-red-900/90 hover:bg-red-800 text-amber-100 text-xs sm:text-sm font-bold border border-amber-400/35 transition flex items-center gap-1.5 cursor-pointer"
+                    title="إغلاق الظرف وقفله بكلمة السر من البداية"
+                >
+                    <span>🔒</span>
+                    <span>قفل الظرف</span>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="restartTypewriter()"
+                        class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 text-xs sm:text-sm font-semibold border border-amber-400/35 transition flex items-center gap-1 cursor-pointer"
+                        title="إعادة تشغيل أنيميشن كتابة الرسالة"
+                    >
+                        <span>✒️</span>
+                        <span>إعادة الكتابة</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="copyShareLink()" hidden
+                        class="px-3 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5 cursor-pointer"
+                        title="نسخ رابط مخصص يحمل رسالتك وصورك لإرساله لها"
+                    >
+                        <span>🔗</span>
+                        <span>نسخ رابط المشاركة</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="toggleEditPanel()"
+                        id="toggleEditBtn"
+                        class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-red-950 text-xs sm:text-sm font-extrabold shadow transition flex items-center gap-1.5 cursor-pointer"
+                    >
+                        <span>✏️</span>
+                        <span id="toggleEditBtnLabel">تعديل الرسالة والصور</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ورقة الرسالة الفاخرة -->
+            <article class="luxury-letter-card rounded-3xl p-5 sm:p-9 relative overflow-hidden border-2 border-amber-400/70">
+                <!-- زوايا زخرفية ذهبية -->
+                <div class="absolute top-3 right-3 w-9 h-9 border-t-2 border-r-2 border-amber-500/70 rounded-tr-xl pointer-events-none"></div>
+                <div class="absolute top-3 left-3 w-9 h-9 border-t-2 border-l-2 border-amber-500/70 rounded-tl-xl pointer-events-none"></div>
+                <div class="absolute bottom-3 right-3 w-9 h-9 border-b-2 border-r-2 border-amber-500/70 rounded-br-xl pointer-events-none"></div>
+                <div class="absolute bottom-3 left-3 w-9 h-9 border-b-2 border-l-2 border-amber-500/70 rounded-bl-xl pointer-events-none"></div>
+
+                <!-- شارة التاريخ المميز في الأعلى -->
+                <div class="text-center mb-5">
+                    <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-red-900/10 border border-amber-500/40 text-red-900 text-xs sm:text-sm font-bold">
+                        <span>📅</span>
+                        <span dir="ltr">27/1/2021</span>
+                        <span>• ذكرى لا تُنسى</span>
+                    </span>
+                </div>
+
+                <!-- قسم الصورتين وبينهما القلب المتوهج النابض -->
+                <div class="flex items-center justify-center gap-3 sm:gap-7 my-5">
+                    <!-- الصورة الأولى (صورتك) -->
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="royal-photo-frame w-28 h-28 sm:w-36 sm:h-36 cursor-pointer group"
+                            onclick="triggerFileInput('photo1FileInput')"
+                            title="اضغط لاختيار صورتك من الجهاز"
+                        >
+                            <div class="w-full h-full rounded-full overflow-hidden bg-red-100 relative">
+                                <img
+                                    id="photo1Img"
+                                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                    alt="صورتي"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-amber-100 text-[11px] font-bold text-center p-2">
+                                    <span class="text-base mb-0.5">📷</span>
+                                    <span>تغيير صورتي</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span id="name1Display" class="mt-2.5 font-amiri font-bold text-red-950 text-base sm:text-lg">أنا</span>
+                        <input type="file" id="photo1FileInput" accept="image/*" class="hidden" onchange="handleLocalPhotoSelect(event, 1)">
+                    </div>
+
+                    <!-- رمز القلب الياقوتي والذهبي النابض في المنتصف -->
+                    <div class="flex flex-col items-center justify-center -mt-5">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-rose-600 via-red-700 to-red-950 border-2 border-amber-300 flex items-center justify-center beating-heart-emblem">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-100 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-amber-800 mt-1.5 tracking-wider">معاً للأبد</span>
+                    </div>
+
+                    <!-- الصورة الثانية (صورتها) -->
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="royal-photo-frame w-28 h-28 sm:w-36 sm:h-36 cursor-pointer group"
+                            onclick="triggerFileInput('photo2FileInput')"
+                            title="اضغط لاختيار صورتها من الجهاز"
+                        >
+                            <div class="w-full h-full rounded-full overflow-hidden bg-red-100 relative">
+                                <img
+                                    id="photo2Img"
+                                    src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                    alt="صورتها"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-amber-100 text-[11px] font-bold text-center p-2">
+                                    <span class="text-base mb-0.5">📷</span>
+                                    <span>تغيير صورتها</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span id="name2Display" class="mt-2.5 font-amiri font-bold text-red-950 text-base sm:text-lg">أنتِ</span>
+                        <input type="file" id="photo2FileInput" accept="image/*" class="hidden" onchange="handleLocalPhotoSelect(event, 2)">
+                    </div>
+                </div>
+
+                <!-- فاصل ذهبي مزخرف -->
+                <div class="flex items-center justify-center gap-3 my-5">
+                    <div class="h-px bg-gradient-to-r from-transparent via-amber-500/75 to-transparent flex-1"></div>
+                    <span id="letterTitleDisplay" class="font-amiri font-bold text-red-900 text-xl sm:text-2xl px-2">إلى نبض قلبي</span>
+                    <div class="h-px bg-gradient-to-r from-transparent via-amber-500/75 to-transparent flex-1"></div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- وضع عرض الرسالة بتأثير الآلة الكاتبة (Typewriter)   -->
+                <!-- ================================================= -->
+                <div id="letterViewContainer" class="min-h-[190px] px-2 sm:px-5 py-2">
+                    <div class="font-amiri text-xl sm:text-2xl leading-loose text-stone-800 whitespace-pre-line text-justify">
+                        <span id="typedTextTarget"></span><span id="typewriterCursor" class="gold-typewriter-cursor"></span>
+                    </div>
+                </div>
+
+                <!-- ================================================= -->
+                <!-- وضع التعديل وتخصيص الرسالة والصور ورابط المشاركة   -->
+                <!-- ================================================= -->
+                <div id="letterEditContainer" class="hidden space-y-4 bg-amber-50/95 p-4 sm:p-6 rounded-2xl border border-amber-400/70 shadow-inner">
+                    <div class="flex items-center justify-between border-b border-amber-300 pb-2.5">
+                        <h3 class="font-bold text-red-950 text-base sm:text-lg">✍️ تخصيص الرسالة والصور للمشاركة</h3>
+                        <span class="text-xs text-amber-800 font-semibold">التعديلات تظهر على جهازك فقط</span>
+                    </div>
+
+                    <!-- عنوان الرسالة والأسماء -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-red-900 mb-1">عنوان الرسالة:</label>
+                            <input type="text" id="editTitleInput" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-800" value="إلى نبض قلبي">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-red-900 mb-1">اسمك أسفل صورتك:</label>
+                            <input type="text" id="editName1Input" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-800" value="أنا">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-red-900 mb-1">اسمها أسفل صورتها:</label>
+                            <input type="text" id="editName2Input" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-red-800" value="أنتِ">
+                        </div>
+                    </div>
+
+                    <!-- رفع الصور أو وضع روابط صور مباشرة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/80 p-3 rounded-xl border border-amber-200">
+                        <div>
+                            <label class="block text-xs font-bold text-red-900 mb-1">صورتك (اختر ملف أو الصق رابط صورة):</label>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="triggerFileInput('photo1FileInput')" class="px-3 py-2 rounded-lg bg-red-900 hover:bg-red-800 text-amber-100 text-xs font-bold whitespace-nowrap cursor-pointer">
+                                    📷 من الجهاز
+                                </button>
+                                <input type="url" id="editPhoto1UrlInput" dir="ltr" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs focus:outline-none focus:ring-2 focus:ring-red-800">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-red-900 mb-1">صورتها (اختر ملف أو الصق رابط صورة):</label>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="triggerFileInput('photo2FileInput')" class="px-3 py-2 rounded-lg bg-red-900 hover:bg-red-800 text-amber-100 text-xs font-bold whitespace-nowrap cursor-pointer">
+                                    📷 من الجهاز
+                                </button>
+                                <input type="url" id="editPhoto2UrlInput" dir="ltr" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 text-xs focus:outline-none focus:ring-2 focus:ring-red-800">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نص الرسالة الرومانسية -->
+                    <div>
+                        <label class="block text-xs font-bold text-red-900 mb-1">اكتب رسالتك هنا (ستظهر أمامها بأنيميشن الكتابة الحية):</label>
+                        <textarea
+                            id="editMessageTextarea"
+                            rows="5"
+                            class="w-full p-3.5 rounded-xl border border-amber-300 bg-white font-amiri text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-red-800"
+                            placeholder="اكتب كل مشاعرك وكلامك الجميل هنا..."
+                        ></textarea>
+                    </div>
+
+                    <!-- أزرار الحفظ والإغلاق للمشاركة -->
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <button
+                            type="button"
+                            onclick="saveChangesAndPreview()"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-900 to-red-700 hover:from-red-800 hover:to-red-600 text-amber-100 font-bold text-sm shadow transition cursor-pointer"
+                        >
+                            ✅ حفظ ومعاينة الكتابة
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="saveAndLockToShare()"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-red-950 font-extrabold text-sm shadow transition cursor-pointer"
+                        >
+                            🔒 حفظ وإغلاق الظرف
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تذييل الرسالة -->
+                <footer class="mt-7 pt-4 border-t border-amber-400/40 flex items-center justify-between text-xs sm:text-sm text-red-900/80 font-amiri">
+                    <span>كُتبت بكل حب وشوق ❤️</span>
+                    <span class="font-bold" dir="ltr">27 / 1 / 2021</span>
+                </footer>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- إشعار منبثق أنيق (Toast) بديلاً عن alert -->
+    <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-red-950 text-amber-100 border border-amber-400 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold opacity-0 translate-y-4 pointer-events-none transition-all duration-300 text-center max-w-[90vw]">
+        تم التحديث بنجاح ✨
+    </div>
+
+    
+</div>
+<script>
+        function makePlaceholder(bg, label) {
+            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360"><rect width="360" height="360" fill="' + bg + '"/><text x="180" y="200" font-size="64" text-anchor="middle" fill="#f7e6a3" font-family="sans-serif">' + label + ' ♥</text></svg>';
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // كلمة المرور الثابتة لفتح الظرف
+        const REQUIRED_PASSWORD = "27/1/2021";
+
+        // حالة التطبيق الافتراضية
+        let appState = {
+            title: "إلى نبض قلبي",
+            name1: "أنا",
+            name2: "أنتِ",
+            photo1: makePlaceholder('#87091b','صورتي'),
+            photo2: makePlaceholder('#610411','صورتك'),
+            message: "من يوم 27/1/2021 وحياتي كلها اتغيرت للأجمل بوجودك فيها..\nإنتِ مش بس حبيبتي، إنتِ أماني وضحكتي وأحلى صدفة حصلتلي في الدنيا.\nكل يوم بيعدي عليا وأنا معاكي بتأكد إن قلبي اختار صح، وإن وجودك جنبي هو أعظم نعمة في حياتي.\nبحبك النهاردة وبكرة ولآخر العمر ❤️✨"
+        };
+
+        let typingTimeoutId = null;
+        let isEditing = false;
+
+        // تهيئة التطبيق عند اكتمال تحميل الصفحة
+        window.onload = function () {
+            spawnAmbientParticles();
+            loadStateFromUrlHashOrStorage();
+            applyStateToUI();
+        };
+
+        // إنشاء جزيئات القلوب والنجوم الذهبية في الخلفية
+        function spawnAmbientParticles() {
+            const container = document.getElementById('ambientParticles');
+            const icons = ['❤️', '✨', '💖', '💛', '🌹'];
+            const total = 24;
+
+            for (let i = 0; i < total; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.textContent = icons[i % icons.length];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                el.style.animationDuration = (Math.random() * 9 + 8) + 's';
+                el.style.animationDelay = (Math.random() * 7) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // عرض إشعار لطيف للمستخدم
+        function showToast(message) {
+            const toast = document.getElementById('toastBanner');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // التحقق من كلمة السر عند محاولة فتح الظرف
+        function attemptUnlock(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('passwordInput');
+            const errorEl = document.getElementById('lockErrorMsg');
+            const lockOverlay = document.getElementById('sealLockOverlay');
+
+            // تنظيف المسافات والتحقق من كلمة المرور المطلوبة 27/1/2021
+            const enteredValue = inputEl.value.trim();
+
+            if (enteredValue === REQUIRED_PASSWORD) {
+                errorEl.classList.add('hidden');
+                triggerEnvelopeOpenAnimation();
+            } else {
+                errorEl.classList.remove('hidden');
+                lockOverlay.classList.remove('shake-error');
+                void lockOverlay.offsetWidth; // إعادة تفعيل الحركة
+                lockOverlay.classList.add('shake-error');
+                inputEl.focus();
+            }
+        }
+
+        // تنفيذ حركة فتح الظرف ثلاثية الأبعاد وإخراج الرسالة
+        function triggerEnvelopeOpenAnimation() {
+            const envelopeBody = document.getElementById('envelopeBody');
+            const envelopeStage = document.getElementById('envelopeStage');
+            const letterStage = document.getElementById('letterStage');
+
+            // 1. فتح الغطاء العلوي ورفع الورقة الداخلية
+            envelopeBody.classList.add('is-open');
+
+            // 2. الانتقال السلس لبطاقة الرسالة الكاملة
+            setTimeout(() => {
+                envelopeStage.style.opacity = '0';
+                envelopeStage.style.transform = 'scale(0.94) translateY(-18px)';
+
+                setTimeout(() => {
+                    envelopeStage.classList.add('hidden');
+                    letterStage.classList.remove('hidden');
+                    startTypewriterEffect();
+                }, 500);
+            }, 950);
+        }
+
+        // إعادة قفل الظرف للبدء من جديد
+        function lockEnvelope() {
+            clearTimeout(typingTimeoutId);
+            if (isEditing) {
+                toggleEditPanel(false);
+            }
+
+            const envelopeBody = document.getElementById('envelopeBody');
+            const envelopeStage = document.getElementById('envelopeStage');
+            const letterStage = document.getElementById('letterStage');
+            const passwordInput = document.getElementById('passwordInput');
+
+            letterStage.classList.add('hidden');
+            envelopeStage.classList.remove('hidden');
+            envelopeStage.style.opacity = '1';
+            envelopeStage.style.transform = 'scale(1) translateY(0)';
+
+            envelopeBody.classList.remove('is-open');
+            passwordInput.value = '';
+            showToast('تم قفل الظرف بكلمة السر 27/1/2021 🔒');
+        }
+
+        // تشغيل تأثير الآلة الكاتبة (Typewriter) لعرض الرسالة حرفاً بحرف
+        function startTypewriterEffect() {
+            clearTimeout(typingTimeoutId);
+            const target = document.getElementById('typedTextTarget');
+            const cursor = document.getElementById('typewriterCursor');
+
+            target.textContent = '';
+            cursor.style.display = 'inline-block';
+
+            const fullMessage = appState.message || '';
+            let index = 0;
+
+            function typeNextChar() {
+                if (index < fullMessage.length) {
+                    const char = fullMessage.charAt(index);
+                    target.textContent += char;
+                    index++;
+
+                    // سرعة طبيعية للكتابة مع وقفة خفيفة عند علامات الترقيم والأسطر الجديدة
+                    let delay = 42;
+                    if (char === '\n') delay = 320;
+                    else if (char === '.' || char === '،' || char === '!' || char === '؟') delay = 210;
+
+                    typingTimeoutId = setTimeout(typeNextChar, delay);
+                }
+            }
+
+            typeNextChar();
+        }
+
+        // إعادة تشغيل الكتابة من البداية
+        function restartTypewriter() {
+            if (isEditing) {
+                saveChangesAndPreview();
+                return;
+            }
+            startTypewriterEffect();
+        }
+
+        // فتح أو إغلاق لوحة التعديل
+        function toggleEditPanel(forceState = null) {
+            isEditing = forceState !== null ? forceState : !isEditing;
+            const viewBox = document.getElementById('letterViewContainer');
+            const editBox = document.getElementById('letterEditContainer');
+            const btnLabel = document.getElementById('toggleEditBtnLabel');
+
+            if (isEditing) {
+                clearTimeout(typingTimeoutId);
+                document.getElementById('editTitleInput').value = appState.title;
+                document.getElementById('editName1Input').value = appState.name1;
+                document.getElementById('editName2Input').value = appState.name2;
+                document.getElementById('editMessageTextarea').value = appState.message;
+                document.getElementById('editPhoto1UrlInput').value = appState.photo1.startsWith('data:') ? '' : appState.photo1;
+                document.getElementById('editPhoto2UrlInput').value = appState.photo2.startsWith('data:') ? '' : appState.photo2;
+
+                viewBox.classList.add('hidden');
+                editBox.classList.remove('hidden');
+                btnLabel.textContent = 'إلغاء التعديل';
+            } else {
+                editBox.classList.add('hidden');
+                viewBox.classList.remove('hidden');
+                btnLabel.textContent = 'تعديل الرسالة والصور';
+            }
+        }
+
+        // فتح منتقي الملفات لرفع صورة من الجهاز
+        function triggerFileInput(inputId) {
+            document.getElementById(inputId).click();
+        }
+
+        // ضغط الصورة المختارة من الجهاز تلقائياً باستخدام Canvas لتكون خفيفة وقابلة للتضمين في الرابط
+        function handleLocalPhotoSelect(event, photoNumber) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 220; // حجم مثالي للإطار الدائري وخفيف للتشفير في الرابط
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // ضغط بصيغة JPEG بجودة متوازنة
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+
+                    if (photoNumber === 1) {
+                        appState.photo1 = compressedDataUrl;
+                        document.getElementById('photo1Img').src = compressedDataUrl;
+                        document.getElementById('editPhoto1UrlInput').value = '';
+                    } else {
+                        appState.photo2 = compressedDataUrl;
+                        document.getElementById('photo2Img').src = compressedDataUrl;
+                        document.getElementById('editPhoto2UrlInput').value = '';
+                    }
+
+                    syncStateToUrlHashAndStorage();
+                    showToast('تم رفع الصورة وضغطها بنجاح ❤️');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // حفظ التعديلات وتشغيل أنيميشن الكتابة
+        function saveChangesAndPreview() {
+            const newTitle = document.getElementById('editTitleInput').value.trim();
+            const newName1 = document.getElementById('editName1Input').value.trim();
+            const newName2 = document.getElementById('editName2Input').value.trim();
+            const newMsg = document.getElementById('editMessageTextarea').value.trim();
+            const url1 = document.getElementById('editPhoto1UrlInput').value.trim();
+            const url2 = document.getElementById('editPhoto2UrlInput').value.trim();
+
+            if (newTitle) appState.title = newTitle;
+            if (newName1) appState.name1 = newName1;
+            if (newName2) appState.name2 = newName2;
+            if (newMsg) appState.message = newMsg;
+            if (url1) appState.photo1 = url1;
+            if (url2) appState.photo2 = url2;
+
+            applyStateToUI();
+            syncStateToUrlHashAndStorage();
+            toggleEditPanel(false);
+            startTypewriterEffect();
+            showToast('تم حفظ الرسالة والصور وتحديث الرابط ✨');
+        }
+
+        // حفظ التعديلات وإغلاق الظرف مباشرة للمشاركة
+        function saveAndLockToShare() {
+            saveChangesAndPreview();
+            setTimeout(() => {
+                lockEnvelope();
+            }, 350);
+        }
+
+        // تحديث عناصر الواجهة بالقيم الحالية
+        function applyStateToUI() {
+            document.getElementById('letterTitleDisplay').textContent = appState.title;
+            document.getElementById('name1Display').textContent = appState.name1;
+            document.getElementById('name2Display').textContent = appState.name2;
+            document.getElementById('photo1Img').src = appState.photo1;
+            document.getElementById('photo2Img').src = appState.photo2;
+        }
+
+        // تشفير النص العربي بأمان إلى Base64 متوافق مع روابط URL
+        function encodePayloadToHash(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const utf8Bytes = new TextEncoder().encode(jsonStr);
+            let binaryStr = '';
+            for (let i = 0; i < utf8Bytes.length; i++) {
+                binaryStr += String.fromCharCode(utf8Bytes[i]);
+            }
+            return btoa(binaryStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        // فك تشفير البيانات من URL Hash
+        function decodePayloadFromHash(hashStr) {
+            let base64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4) {
+                base64 += '=';
+            }
+            const binaryStr = atob(base64);
+            const bytes = new Uint8Array(binaryStr.length);
+            for (let i = 0; i < binaryStr.length; i++) {
+                bytes[i] = binaryStr.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        // حفظ الحالة في الـ URL Hash وفي التخزين المحلي
+        function syncStateToUrlHashAndStorage() {
+            try {
+                localStorage.setItem('royal_envelope_27_1_2021', JSON.stringify(appState));
+            } catch (e) {
+                // تجاهل أخطاء التخزين المحلي
+            }
+
+            try {
+                // تضمين البيانات في رابط الصفحة (#data=...) ليعمل عند المشاركة بدون خادم
+                const payload = {
+                    t: appState.title,
+                    n1: appState.name1,
+                    n2: appState.name2,
+                    p1: appState.photo1,
+                    p2: appState.photo2,
+                    m: appState.message
+                };
+                const encoded = encodePayloadToHash(payload);
+                // تجنب تضخم الرابط بشكل مفرط إذا كانت الصور كبيرة جداً
+                if (encoded.length < 32000) {
+                    window.history.replaceState(null, '', '#data=' + encoded);
+                } else {
+                    // تضمين النصوص وروابط الصور الخارجية فقط إذا تجاوزت الصور المرفوعة الحد
+                    const lightPayload = {
+                        t: appState.title,
+                        n1: appState.name1,
+                        n2: appState.name2,
+                        p1: appState.photo1.startsWith('data:') ? '' : appState.photo1,
+                        p2: appState.photo2.startsWith('data:') ? '' : appState.photo2,
+                        m: appState.message
+                    };
+                    window.history.replaceState(null, '', '#data=' + encodePayloadToHash(lightPayload));
+                }
+            } catch (e) {
+                // تجاهل أخطاء تحديث الرابط في البيئات المقيدة
+            }
+        }
+
+        // استرجاع البيانات من رابط المشاركة (#data=...) أولاً أو من التخزين المحلي
+        function loadStateFromUrlHashOrStorage() {
+            try {
+                const hash = window.location.hash;
+                if (hash && hash.startsWith('#data=')) {
+                    const encoded = hash.slice(6);
+                    const parsed = decodePayloadFromHash(encoded);
+                    if (parsed) {
+                        if (parsed.t) appState.title = parsed.t;
+                        if (parsed.n1) appState.name1 = parsed.n1;
+                        if (parsed.n2) appState.name2 = parsed.n2;
+                        if (parsed.p1) appState.photo1 = parsed.p1;
+                        if (parsed.p2) appState.photo2 = parsed.p2;
+                        if (parsed.m) appState.message = parsed.m;
+                        return;
+                    }
+                }
+            } catch (e) {
+                // الانتقال للتخزين المحلي في حال تعذر قراءة الهاش
+            }
+
+            try {
+                const saved = localStorage.getItem('royal_envelope_27_1_2021');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                // استخدام القيم الافتراضية
+            }
+        }
+
+        // نسخ رابط المشاركة المخصص إلى الحافظة باستخدام document.execCommand('copy')
+        function copyShareLink() {
+            syncStateToUrlHashAndStorage();
+            const shareUrl = window.location.href;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareUrl;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رابط الظرف المخصص! ابعتهولها وهتفتحه بباسورد 27/1/2021 🔗❤️');
+            } catch (err) {
+                showToast('انسخ الرابط من شريط العنوان في المتصفح لمشاركته 🔗');
+            }
+
+            document.body.removeChild(tempInput);
+        }
+    </script>
+
+</body></html>
